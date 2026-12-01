@@ -1,0 +1,52 @@
+# Demo clips from OpenTTGames (Voeikov et al., CVPRW 2020). Frames at 120 fps.
+# server_side: image side the server stands on (L/R). winner: server|receiver (set by watching).
+# players: name shown on screen + bar colour (RGB) per image side.
+# table_corners: [far-left, far-right, near-right, near-left] px, from ttdemo.geometry on the median background.
+# score_check/games_check: the umpire's board before the rally, read by eye (left digit = left
+# player). The pipeline reads the board automatically (ttdemo/scoreboard.py) and checks both. best_of: match format (assumption: TT-Liga Pro best of 5).
+best_of: 5
+# prior_match_L: ASSUMED pre-match P(left player wins the match), e.g. from pre-match odds. It is
+# turned into per-player rally strengths (theta) so point, game and match odds come from one chain.
+clips:
+  - id: rally1
+    video: test_5
+    start: 2080
+    end: 2470
+    server_side: R
+    winner: server
+    score_check: {L: 1, R: 0}    # read by eye; the pipeline reads the board itself and must agree
+    prior_match_L: 0.50
+    games_check: {L: 0, R: 0}
+    note: "Serve, return, third ball; receiver cannot handle it"
+    players:
+      L: {name: "Orange", color: [245, 165, 36]}
+      R: {name: "Black", color: [214, 220, 230]}
+  - id: rally2
+    video: test_4
+    start: 3510
+    end: 3830
+    server_side: R
+    winner: receiver
+    score_check: {L: 0, R: 2}
+    prior_match_L: 0.60
+    games_check: {L: 0, R: 0}
+    note: "Serve + return; server ball clips the net and drops back"
+    players:
+      L: {name: "Black", color: [214, 220, 230]}
+      R: {name: "Red", color: [235, 72, 77]}
+  - id: rally3
+    video: test_4
+    start: 6985
+    end: 7650
+    server_side: L
+    winner: server
+    score_check: {L: 3, R: 2}
+    prior_match_L: 0.60
+    games_check: {L: 0, R: 0}
+    note: "Longer rally; server last ball lands deep on the right half and is not returned (bounce at 7517 is not in GT markup)"
+    players:
+      L: {name: "Black", color: [214, 220, 230]}
+      R: {name: "Red", color: [235, 72, 77]}
+table_corners:
+  test_4: [[516, 629], [1279, 632], [1427, 732], [364, 741]]
+  test_5: [[536, 623], [1297, 624], [1447, 726], [384, 735]]

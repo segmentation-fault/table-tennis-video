@@ -1,0 +1,10 @@
+opencv-python
+numpy
+scipy
+pandas
+pyyaml
+tqdm
+imageio-ffmpeg
+requests
+pytest
+pillow
